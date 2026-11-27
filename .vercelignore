@@ -1,3 +1,7 @@
 screenshots/
 tests/
 scripts/
+node_modules/
+.next/
+.env*
+*.tsbuildinfo
