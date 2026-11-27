@@ -14,12 +14,16 @@ const shots = [
   { file: 'widget-github-synthwave-1080p.png', url: '/widget?t=github&th=synthwave', vp: [1920, 1080], github: true },
   { file: 'widget-countdown-crt-1080p.png', url: '/widget?t=countdown&th=crt', vp: [1920, 1080] },
   { file: 'widget-ticker-clean-1080p.png', url: '/widget?t=ticker&th=clean', vp: [1920, 1080] },
+  { file: 'widget-windows-synthwave-1080p.png', url: '/widget?t=windows&th=synthwave', vp: [1920, 1080], windows: true },
+  { file: 'widget-windows-crt-1080p.png', url: '/widget?t=windows&th=crt', vp: [1920, 1080], windows: true },
+  { file: 'widget-windows-clean-1080p.png', url: '/widget?t=windows&th=clean', vp: [1920, 1080], windows: true },
 ];
+const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--hide-scrollbars=false'] });
 let failed = false;
 try {
-  for (const s of shots) {
+  for (const s of shots.filter((x) => !only || only.test(x.file))) {
     const page = await browser.newPage({ viewport: { width: s.vp[0], height: s.vp[1] }, deviceScaleFactor: 1 });
     const errs = [];
     page.on('pageerror', (e) => errs.push(e.message));
@@ -27,6 +31,9 @@ try {
     await page.goto(BASE + s.url, { waitUntil: 'networkidle' });
     if (s.github) {
       await page.waitForFunction(() => [...document.querySelectorAll('.w-repo-stars')].length >= 3 && [...document.querySelectorAll('.w-repo-stars')].every((e) => /\d/.test(e.textContent || '')), null, { timeout: 45000 });
+    }
+    if (s.windows) {
+      await page.waitForFunction(() => /\d{5}\.\d+/.test(document.querySelector('.w-wb-hero-num')?.textContent || ''), null, { timeout: 45000 });
     }
     if (s.studio) {
       const f = page.frameLocator('iframe');

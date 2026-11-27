@@ -28,7 +28,7 @@ after(async () => {
   await new Promise((r) => { child.once('exit', r); setTimeout(r, 4000); });
 });
 
-const ROUTES = ['/', '/widget?t=github&th=synthwave', '/widget?t=countdown&th=crt', '/widget?t=ticker&th=clean', '/api/github-tracker', '/api/feed?url=http://127.0.0.1/'];
+const ROUTES = ['/', '/widget?t=github&th=synthwave', '/widget?t=countdown&th=crt', '/widget?t=ticker&th=clean', '/widget?t=windows&th=synthwave', '/api/github-tracker', '/api/feed?url=http://127.0.0.1/', '/api/windows-builds'];
 
 for (const r of ROUTES) {
   test(`embed headers on ${r}`, async () => {
@@ -41,7 +41,7 @@ for (const r of ROUTES) {
 }
 
 test('pages return 200 and widget HTML locks to 1920x1080 with no scrollbars', async () => {
-  for (const r of ROUTES.slice(0, 4)) assert.equal((await fetch(base + r)).status, 200, r);
+  for (const r of ROUTES.slice(0, 5)) assert.equal((await fetch(base + r)).status, 200, r);
   const html = await (await fetch(base + '/widget?t=countdown&th=crt')).text();
   assert.match(html, /overflow:hidden/); assert.match(html, /data-widget-stage/);
 });
@@ -73,4 +73,16 @@ test('LIVE: /api/github-tracker returns cached, parsed live GitHub data', { skip
 test('/api/github-tracker validates repo input', async () => {
   const res = await fetch(base + '/api/github-tracker?repo=../../etc/passwd');
   assert.equal(res.status, 400);
+});
+
+test('LIVE: /api/windows-builds returns cached, metadata-only Windows build JSON', { skip: OFFLINE }, async () => {
+  const res = await fetch(base + '/api/windows-builds');
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('cache-control'), 'public, s-maxage=300, stale-while-revalidate=600');
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  const j = await res.json();
+  assert.ok(j.total > 0 && j.latest && /^\d{5}\.\d+$/.test(j.latest.build));
+  assert.ok(j.latest.url.startsWith('https://uupdump.net/'), 'links point to uupdump.net, never Microsoft file URLs');
+  assert.equal(JSON.stringify(j).includes('.esd'), false);
+  assert.equal(JSON.stringify(j).includes('.cab'), false);
 });

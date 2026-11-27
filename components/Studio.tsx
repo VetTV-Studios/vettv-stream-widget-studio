@@ -31,6 +31,7 @@ function fromRaw(key: RawKey, s: string, c: WidgetConfig): WidgetConfig {
 function TemplateGlyph({ id }: { id: TemplateId }) {
   if (id === 'github') return <svg viewBox="0 0 48 32"><rect x="2" y="4" width="14" height="24" rx="2" /><rect x="18" y="12" width="12" height="16" rx="2" /><rect x="32" y="8" width="14" height="20" rx="2" /></svg>;
   if (id === 'countdown') return <svg viewBox="0 0 48 32"><rect x="2" y="6" width="9" height="20" rx="2" /><rect x="14" y="6" width="9" height="20" rx="2" /><rect x="26" y="6" width="9" height="20" rx="2" /><rect x="38" y="6" width="8" height="20" rx="2" /></svg>;
+  if (id === 'windows') return <svg viewBox="0 0 48 32"><rect x="10" y="3" width="13" height="12" rx="1" /><rect x="25" y="3" width="13" height="12" rx="1" /><rect x="10" y="17" width="13" height="12" rx="1" /><rect x="25" y="17" width="13" height="12" rx="1" /></svg>;
   return <svg viewBox="0 0 48 32"><rect x="2" y="4" width="30" height="16" rx="2" /><rect x="34" y="4" width="12" height="16" rx="2" /><rect x="2" y="24" width="44" height="5" rx="2" /></svg>;
 }
 
@@ -73,7 +74,11 @@ export function Studio() {
     if (t === cfg.template) return;
     const d = defaultConfig(t);
     // keep the creator's brand + theme choices when switching templates
-    const next = { ...d, theme: cfg.theme, badge: cfg.badge, disclaimer: cfg.disclaimer, refresh: cfg.refresh };
+    // keep a custom disclaimer, but swap template-default disclaimers (e.g. the Microsoft one for Windows)
+    const prevDefault = defaultConfig(cfg.template);
+    const next = { ...d, theme: cfg.theme, badge: cfg.badge,
+      disclaimer: cfg.disclaimer === prevDefault.disclaimer ? d.disclaimer : cfg.disclaimer,
+      refresh: cfg.refresh === prevDefault.refresh ? d.refresh : cfg.refresh };
     setCfg(next); setRaw(toRaw(next));
   };
 
@@ -158,6 +163,15 @@ export function Studio() {
               </label>
               <label>Optional RSS / Atom feed URL<input value={cfg.feed} placeholder="https://example.com/feed.xml" onChange={(e) => set('feed', e.target.value.trim())} /></label>
             </>)}
+
+            {cfg.template === 'windows' && (
+              <label>Architecture
+                <select value={cfg.winArch} onChange={(e) => set('winArch', e.target.value as WidgetConfig['winArch'])}>
+                  <option value="all">x64 + ARM64</option><option value="amd64">x64 only</option><option value="arm64">ARM64 only</option>
+                </select>
+                <small>Live build metadata from api.uupdump.net/listid.php, cached 5 min server-side. Channels: Future Platforms (ex-Canary), Experimental (ex-Dev), Beta, Release Preview, Retail. No Microsoft files are hosted or proxied.</small>
+              </label>
+            )}
 
             <label>Disclaimer line<input value={cfg.disclaimer} maxLength={200} onChange={(e) => set('disclaimer', e.target.value)} /></label>
           </section>

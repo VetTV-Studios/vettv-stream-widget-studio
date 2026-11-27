@@ -10,6 +10,7 @@ Build clean **1920×1080 browser-source widgets** for OBS Studio and Upstream.so
 - **GitHub Repo Tracker**: stars, open/merged PRs, merged and opened in the last 24h, a sampled activity sparkline, latest release, and a live feed (up to 6 repos, no token needed).
 - **Release Countdown**: D:HH:MM:SS to a Central-time target, tagline, and a milestone checklist with progress.
 - **Live News / Status Ticker**: rotating headlines, status cards, a breaking crawl, and optional live RSS/Atom.
+- **Windows Build Tracker**: live Windows 11/10 and Insider builds (Future Platforms, Experimental, Beta, Release Preview, Retail) with build number, channel, x64/ARM64, release date, and a latest-drop highlight. Data comes from the public [UUP dump](https://uupdump.net) JSON API (`/api/windows-builds`, cached 5 min). It shows **metadata only**: no Microsoft files are hosted, proxied, or linked for download. VetTV Studios is not affiliated with Microsoft.
 
 ## Themes
 **Vice City Synthwave**, **Retro CRT**, and **Clean Dark**.
@@ -17,7 +18,7 @@ Build clean **1920×1080 browser-source widgets** for OBS Studio and Upstream.so
 | | |
 |---|---|
 | ![GitHub tracker, Synthwave](screenshots/widget-github-synthwave-1080p.png) | ![Countdown, Retro CRT](screenshots/widget-countdown-crt-1080p.png) |
-| ![Ticker, Clean Dark](screenshots/widget-ticker-clean-1080p.png) | |
+| ![Ticker, Clean Dark](screenshots/widget-ticker-clean-1080p.png) | ![Windows Build Tracker, Synthwave](screenshots/widget-windows-synthwave-1080p.png) |
 
 ## Use it in OBS / Upstream
 1. Open the studio, configure your widget, and click **Copy 1080p Browser-Source URL**.
@@ -26,7 +27,7 @@ Build clean **1920×1080 browser-source widgets** for OBS Studio and Upstream.so
 
 Every route sends `Content-Security-Policy: frame-ancestors *` and never sends `X-Frame-Options`, so it embeds anywhere. No cookies, popups, or scrollbars.
 
-Example: `/widget?t=github&th=synthwave`
+Examples: `/widget?t=github&th=synthwave`, `/widget?t=windows&th=crt&wa=arm64`
 
 ## Develop
 Requires Node.js 22+ (Node 24 recommended for the native TS test runner).

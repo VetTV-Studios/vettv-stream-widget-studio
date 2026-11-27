@@ -6,6 +6,7 @@ import { Footer } from './Chrome.tsx';
 import { GithubTracker } from './templates/GithubTracker.tsx';
 import { Countdown } from './templates/Countdown.tsx';
 import { Ticker } from './templates/Ticker.tsx';
+import { WindowsTracker } from './templates/WindowsTracker.tsx';
 
 /** Fixed 1920x1080 stage; scales down to fit if the viewport is smaller (studio preview, small windows). */
 function Stage({ children, theme }: { children: ReactNode; theme: string }) {
@@ -28,6 +29,7 @@ export function Widget({ cfg, initial }: { cfg: WidgetConfig; initial?: unknown 
       <Backdrop theme={cfg.theme} />
       {cfg.template === 'github' ? <GithubTracker cfg={cfg} initial={initial as never} />
         : cfg.template === 'countdown' ? <Countdown cfg={cfg} />
+        : cfg.template === 'windows' ? <WindowsTracker cfg={cfg} initial={initial as never} />
         : <Ticker cfg={cfg} />}
       <Footer cfg={cfg} />
     </Stage>

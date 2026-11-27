@@ -2,7 +2,7 @@
   --sans:"Inter","Segoe UI","Roboto","Helvetica Neue","DejaVu Sans",Arial,sans-serif;--mono:"JetBrains Mono","Consolas","DejaVu Sans Mono",Menlo,monospace}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans)}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 
 .st-app{height:100vh;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 0% 0%,#1a1020 0%,transparent 45%),radial-gradient(ellipse at 100% 0%,#0d1a22 0%,transparent 40%),var(--bg)}
 .st-top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);background:rgba(7,8,11,.8)}
@@ -38,9 +38,9 @@ button,input,textarea{font:inherit;color:inherit}
 .st-theme-crt i{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px),radial-gradient(ellipse,#3a2200,#0c0600);box-shadow:inset 0 0 0 3px #3a2c10;position:relative}
 .st-theme-clean i{background:linear-gradient(115deg,#0b0d12 0 60%,#3b0a17 60% 64%,#0b0d12 64%),#0b0d12;border-bottom:3px solid #e11d48}
 .st-panel label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted);margin-top:10px}
-.st-panel input,.st-panel textarea{background:#0a0c11;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;font-weight:500;color:var(--text);outline:none;resize:vertical}
+.st-panel input,.st-panel textarea,.st-panel select{background:#0a0c11;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;font-weight:500;color:var(--text);outline:none;resize:vertical}
 .st-panel textarea{font-family:var(--mono);font-size:12.5px;line-height:1.5}
-.st-panel input:focus,.st-panel textarea:focus{border-color:var(--cyan)}
+.st-panel input:focus,.st-panel textarea:focus,.st-panel select:focus{border-color:var(--cyan)}
 .st-panel small{font-weight:500;font-size:11px;color:var(--muted)}
 .st-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .st-span2{grid-column:span 2}

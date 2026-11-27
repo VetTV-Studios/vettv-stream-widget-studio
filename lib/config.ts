@@ -1,7 +1,8 @@
 // Widget configuration model + URL encoding/decoding.
 // Pure TS (erasable syntax only) so Node's built-in test runner can import it directly.
 
-export type TemplateId = 'github' | 'countdown' | 'ticker';
+export type TemplateId = 'github' | 'countdown' | 'ticker' | 'windows';
+export type WinArch = 'all' | 'amd64' | 'arm64';
 export type ThemeId = 'synthwave' | 'crt' | 'clean';
 export type CardState = 'ok' | 'warn' | 'down' | 'info';
 
@@ -27,12 +28,15 @@ export interface WidgetConfig {
   cards: StatusCard[];
   items: string[];
   feed: string; // optional RSS/Atom URL
+  // windows
+  winArch: WinArch; // architecture filter for the Windows Build Tracker
 }
 
 export const TEMPLATES: { id: TemplateId; name: string; blurb: string }[] = [
   { id: 'github', name: 'GitHub Repo Tracker', blurb: 'Live stars, open/merged PRs, 24h activity, latest drop + feed' },
   { id: 'countdown', name: 'Release Countdown', blurb: 'Ticking D:HH:MM:SS to a CT target with milestone checklist' },
   { id: 'ticker', name: 'Live News / Status Ticker', blurb: 'Headline deck, status cards, breaking crawl, optional RSS' },
+  { id: 'windows', name: 'Windows Build Tracker', blurb: 'Live Windows 11/10 + Insider flights via UUP dump metadata' },
 ];
 
 export const THEMES: { id: ThemeId; name: string; blurb: string }[] = [
@@ -43,6 +47,7 @@ export const THEMES: { id: ThemeId; name: string; blurb: string }[] = [
 
 export const DEFAULT_REPOS = ['ivall/xcl', 'Marvisak/VIctory', 'fxceless/victory-fork'];
 export const DEFAULT_DISCLAIMER = 'VetTV Studios · Independent open-source projects · No ties to any game publisher · No game files hosted or distributed';
+export const WIN_DISCLAIMER = 'Build metadata via UUP dump public API · VetTV Studios is not affiliated with Microsoft · No Microsoft files hosted';
 export const MAX_REPOS = 6;
 export const MIN_REFRESH = 15;
 export const MAX_REFRESH = 600;
@@ -51,6 +56,7 @@ const TEMPLATE_DEFAULTS: Record<TemplateId, Pick<WidgetConfig, 'title' | 'subtit
   github: { title: 'GTA VI · PC PORT RACE', subtitle: 'Live open-source progress across every contender' },
   countdown: { title: 'VETTV RETRO OS · LAUNCH', subtitle: 'Counting down to the next big drop' },
   ticker: { title: 'VETTV NEWS DESK', subtitle: 'Live status and headlines, 24/7' },
+  windows: { title: 'WINDOWS BUILD TRACKER', subtitle: 'Live Windows 11 / 10 + Insider flights · every channel' },
 };
 
 export function defaultConfig(template: TemplateId = 'github'): WidgetConfig {
@@ -59,8 +65,8 @@ export function defaultConfig(template: TemplateId = 'github'): WidgetConfig {
     theme: template === 'countdown' ? 'crt' : template === 'ticker' ? 'clean' : 'synthwave',
     ...TEMPLATE_DEFAULTS[template],
     badge: 'VetTV',
-    refresh: 60,
-    disclaimer: DEFAULT_DISCLAIMER,
+    refresh: template === 'windows' ? 120 : 60,
+    disclaimer: template === 'windows' ? WIN_DISCLAIMER : DEFAULT_DISCLAIMER,
     repos: [...DEFAULT_REPOS],
     target: '2027-01-01T00:00',
     tagline: 'Stay tuned. Stay retro.',
@@ -87,6 +93,7 @@ export function defaultConfig(template: TemplateId = 'github'): WidgetConfig {
       'All projects shown are independent and open source',
     ],
     feed: '',
+    winArch: 'all',
   };
 }
 
@@ -148,6 +155,8 @@ export function encodeConfig(c: WidgetConfig): string {
       if (c.milestones.length === 0) p.set('ms', '');
       for (const m of c.milestones) p.append('ms', (m.done ? '+' : '-') + m.label);
     }
+  } else if (c.template === 'windows') {
+    if (c.winArch !== d.winArch) p.set('wa', c.winArch);
   } else {
     if (!listEq(c.headlines, d.headlines)) { if (!c.headlines.length) p.set('hl', ''); for (const h of c.headlines) p.append('hl', h); }
     if (!listEq(c.cards, d.cards, (x, y) => x.label === y.label && x.value === y.value && x.state === y.state)) {
@@ -178,7 +187,7 @@ const nonEmpty = (xs: string[]) => xs.filter((x) => x.trim() !== '');
 export function decodeConfig(src: ParamSource | string): WidgetConfig {
   const p = toParams(src);
   const t = p.get('t');
-  const template: TemplateId = t === 'countdown' || t === 'ticker' ? t : 'github';
+  const template: TemplateId = t === 'countdown' || t === 'ticker' || t === 'windows' ? t : 'github';
   const c = defaultConfig(template);
   const th = p.get('th');
   if (th === 'synthwave' || th === 'crt' || th === 'clean') c.theme = th;
@@ -200,6 +209,7 @@ export function decodeConfig(src: ParamSource | string): WidgetConfig {
     return { label: clampStr(label, 32), value: clampStr(value, 32), state: (CARD_STATES as string[]).includes(state) ? (state as CardState) : 'info' };
   });
   if (p.has('item')) c.items = nonEmpty(p.getAll('item')).slice(0, 20).map((s) => clampStr(s, 200));
+  if (p.has('wa')) { const a = p.get('wa'); if (a === 'amd64' || a === 'arm64' || a === 'all') c.winArch = a; }
   if (p.has('feed')) { const f = p.get('feed') || ''; c.feed = isSafeFeedUrl(f) ? f : ''; }
   return c;
 }

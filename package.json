@@ -9,8 +9,8 @@
     "build": "next build",
     "start": "next start -p 3210",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/config.test.ts tests/parse.test.ts tests/headers.test.mjs",
-    "test:unit": "node --test tests/config.test.ts tests/parse.test.ts",
+    "test": "node --test tests/config.test.ts tests/parse.test.ts tests/windows.test.ts tests/headers.test.mjs",
+    "test:unit": "node --test tests/config.test.ts tests/parse.test.ts tests/windows.test.ts",
     "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
