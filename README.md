@@ -46,3 +46,6 @@ Next.js 16 (App Router) · React 19 · TypeScript · hand-written CSS and origin
 
 ---
 Made by [VetTV Studios](https://vettvstudios.com). Not affiliated with OBS Project, Upstream, or GitHub.
+
+## License
+MIT. See [LICENSE](LICENSE).
