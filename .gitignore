@@ -1,0 +1,25 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
+# Common (added for public repo)
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+node_modules/
+.next/
+.vercel/
+dist/
+build/
+*.log
+*.tmp
+.DS_Store

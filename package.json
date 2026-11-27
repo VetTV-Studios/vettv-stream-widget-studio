@@ -1,0 +1,28 @@
+{
+  "name": "vettv-stream-widget-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VetTV Studios 24/7 Stream Widget Studio: 1080p OBS / Upstream.so browser-source widgets",
+  "scripts": {
+    "dev": "next dev -p 3210",
+    "build": "next build",
+    "start": "next start -p 3210",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/config.test.ts tests/parse.test.ts tests/headers.test.mjs",
+    "test:unit": "node --test tests/config.test.ts tests/parse.test.ts",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.6",
+    "playwright-core": "^1.65.1"
+  }
+}
